@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat Flow · Real-time messaging</title>
+  <meta name="description" content="Chat Flow is a real-time messaging platform with private chats, group rooms, read receipts and file sharing.">
+  <script src="/js/theme.js"></script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/css/app.css" rel="stylesheet">
+</head>
+<body>
+<nav class="landing-nav">
+  <div class="container d-flex align-items-center py-3 gap-3">
+    <a href="/" class="brand"><span class="brand-mark"><i class="bi bi-chat-dots-fill"></i></span> Chat Flow</a>
+    <div class="ms-auto d-flex align-items-center gap-2">
+      <button class="btn btn-ghost btn-icon" data-action="toggle-theme" aria-label="Toggle theme"><i data-theme-icon class="bi bi-moon-stars"></i></button>
+      <a href="/login.html" class="btn btn-ghost" id="navLogin">Sign in</a>
+      <a href="/register.html" class="btn btn-primary" id="navRegister">Get started</a>
+      <a href="/chat.html" class="btn btn-primary hidden" id="navOpen"><i class="bi bi-chat-square-text me-1"></i> Open Chat Flow</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="badge badge-soft rounded-pill px-3 py-2 mb-3"><i class="bi bi-lightning-charge-fill me-1"></i> Full-duplex WebSocket messaging</span>
+        <h1 class="mb-4">Conversations that <span class="gradient-text">flow in real time.</span></h1>
+        <p class="lead mb-4">Private chats, group rooms, typing indicators, delivery and read receipts, and file sharing. Built on Spring Boot, native WebSockets and MySQL.</p>
+        <div class="d-flex gap-2 flex-wrap">
+          <a href="/register.html" class="btn btn-primary btn-lg px-4" id="heroRegister">Create free account</a>
+          <a href="/login.html" class="btn btn-soft btn-lg px-4" id="heroLogin">Sign in</a>
+        </div>
+        <div class="d-flex gap-4 mt-4 text-muted-cf small">
+          <span><i class="bi bi-shield-lock me-1"></i> BCrypt + session auth</span>
+          <span><i class="bi bi-check2-all me-1"></i> Explicit read receipts</span>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-preview" aria-hidden="true">
+          <div class="hp-head">
+            <span class="avatar sm room"><span>#</span></span>
+            <div><div class="fw-bold">#engineering</div><div class="small-2 text-muted-cf">24 members · 9 online</div></div>
+          </div>
+          <div class="hp-body">
+            <div class="msg-row"><span class="avatar xs bg-success">A</span><div class="bubble-wrap"><div class="bubble"><span class="sender">Aisha</span>Deploy is green ✅ Anyone up for reviewing the WebSocket PR?<div class="meta">10:42</div></div></div></div>
+            <div class="msg-row own"><div class="bubble-wrap"><div class="bubble">On it! Love the heartbeat sweep 👀<div class="meta">10:43 <i class="bi bi-check2-all tick read"></i></div></div></div></div>
+            <div class="msg-row"><span class="avatar xs bg-warning">R</span><div class="bubble-wrap"><div class="bubble"><span class="sender">Rahul</span>Shared the room schedule PDF 📎<div class="meta">10:44</div></div></div></div>
+            <div class="typing"><span class="typing-dots"><span></span><span></span><span></span></span> Meera is typing…</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title">Everything a modern team chat needs</h2>
+      <p class="text-muted-cf">Every feature below is wired end-to-end to the backend.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4"><div class="card-cf feature-card"><div class="feature-icon"><i class="bi bi-person-lines-fill"></i></div><h5 class="fw-bold">Private messaging</h5><p class="text-muted-cf mb-0">One-to-one conversations with replies, edits, deletion and full history.</p></div></div>
+      <div class="col-md-6 col-lg-4"><div class="card-cf feature-card"><div class="feature-icon"><i class="bi bi-people-fill"></i></div><h5 class="fw-bold">Group rooms</h5><p class="text-muted-cf mb-0">Public and private rooms with owners, admins, member management and isolated traffic.</p></div></div>
+      <div class="col-md-6 col-lg-4"><div class="card-cf feature-card"><div class="feature-icon"><i class="bi bi-check2-all"></i></div><h5 class="fw-bold">Delivery &amp; read receipts</h5><p class="text-muted-cf mb-0">Sent, delivered and read states come from explicit client acknowledgements.</p></div></div>
+      <div class="col-md-6 col-lg-4"><div class="card-cf feature-card"><div class="feature-icon"><i class="bi bi-broadcast"></i></div><h5 class="fw-bold">Presence &amp; typing</h5><p class="text-muted-cf mb-0">Online status that handles multiple tabs, last-seen timestamps and live typing indicators.</p></div></div>
+      <div class="col-md-6 col-lg-4"><div class="card-cf feature-card"><div class="feature-icon"><i class="bi bi-paperclip"></i></div><h5 class="fw-bold">Files &amp; images</h5><p class="text-muted-cf mb-0">Content-verified uploads with inline image previews and secure downloads.</p></div></div>
+      <div class="col-md-6 col-lg-4"><div class="card-cf feature-card"><div class="feature-icon"><i class="bi bi-speedometer2"></i></div><h5 class="fw-bold">Admin dashboard</h5><p class="text-muted-cf mb-0">Live statistics, user management, moderation of reported messages, and system health.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 stat-strip">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-5">
+        <h2 class="section-title">Why Chat Flow?</h2>
+        <p class="text-muted-cf">Designed like a production system: modular services, explicit protocols, and measured performance.</p>
+      </div>
+      <div class="col-lg-7">
+        <div class="row g-3">
+          <div class="col-sm-6"><div class="d-flex gap-3"><i class="bi bi-lightning fs-4 text-primary"></i><div><div class="fw-bold">Instant delivery</div><div class="text-muted-cf small">Persist first, then fan-out on a bounded thread pool.</div></div></div></div>
+          <div class="col-sm-6"><div class="d-flex gap-3"><i class="bi bi-shield-check fs-4 text-primary"></i><div><div class="fw-bold">Secure by default</div><div class="text-muted-cf small">CSRF, origin checks, rate limits, strict CSP.</div></div></div></div>
+          <div class="col-sm-6"><div class="d-flex gap-3"><i class="bi bi-arrow-repeat fs-4 text-primary"></i><div><div class="fw-bold">Resilient connections</div><div class="text-muted-cf small">Heartbeats, auto-reconnect, idempotent resend.</div></div></div></div>
+          <div class="col-sm-6"><div class="d-flex gap-3"><i class="bi bi-database-check fs-4 text-primary"></i><div><div class="fw-bold">Durable history</div><div class="text-muted-cf small">MySQL with indexed keyset pagination and search.</div></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="py-4">
+  <div class="container d-flex justify-content-between flex-wrap gap-2 text-muted-cf small">
+    <span>© Chat Flow · Real-time communication and messaging platform</span>
+    <span>Spring Boot · WebSocket · MySQL · Bootstrap 5</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/landing.js"></script>
+</body>
+</html>
